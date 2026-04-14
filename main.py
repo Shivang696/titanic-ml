@@ -58,3 +58,13 @@ model = LogisticRegression()
 model.fit(X_train, y_train)
 
 print("Model trained successfully")
+print("\nModel Evaluation:")
+
+from sklearn.metrics import accuracy_score
+
+# Predictions
+y_pred = model.predict(X_test)
+
+# Accuracy
+accuracy = accuracy_score(y_test, y_pred)
+print("Accuracy:", accuracy)
