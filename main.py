@@ -32,3 +32,12 @@ print(df.groupby('Sex')['Survived'].mean())
 # Survival rate by class
 print("\nSurvival rate by Pclass:")
 print(df.groupby('Pclass')['Survived'].mean())
+print("\nFeature Engineering:")
+
+# Create new feature
+df['FamilySize'] = [1, 2, 1, 3, 1]
+
+# Transform existing feature
+df['Fare_per_person'] = df['Fare'] / df['FamilySize']
+
+print(df.head())
