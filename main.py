@@ -23,3 +23,20 @@ df['Fare'].fillna(df['Fare'].median(), inplace=True)
 df['Sex'] = df['Sex'].map({'male': 0, 'female': 1})
 
 print(df.head())
+# EDA (Improved)
+print("\nEDA (Improved):")
+
+# Basic statistics
+print(df.describe())
+
+# Check correlations
+print("\nCorrelation Matrix:")
+print(df.corr(numeric_only=True))
+
+# Survival rate by Sex
+print("\nSurvival rate by Sex:")
+print(df.groupby('Sex')['Survived'].mean())
+
+# Survival rate by Pclass
+print("\nSurvival rate by Pclass:")
+print(df.groupby('Pclass')['Survived'].mean())
