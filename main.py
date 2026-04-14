@@ -41,3 +41,20 @@ df['FamilySize'] = [1, 2, 1, 3, 1]
 df['Fare_per_person'] = df['Fare'] / df['FamilySize']
 
 print(df.head())
+print("\nModel Training:")
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+
+# Features and target
+X = df.drop('Survived', axis=1)
+y = df['Survived']
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+# Train model
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+print("Model trained successfully")
