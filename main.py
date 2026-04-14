@@ -76,3 +76,18 @@ model = LogisticRegression(max_iter=200)
 model.fit(X_train, y_train)
 
 print("Model trained successfully (improved)")
+# Model Evaluation (Improved)
+print("\nModel Evaluation (Improved):")
+
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+# Predictions
+y_pred = model.predict(X_test)
+
+# Accuracy
+accuracy = accuracy_score(y_test, y_pred)
+print("Accuracy:", accuracy)
+
+# Confusion Matrix
+print("\nConfusion Matrix:")
+print(confusion_matrix(y_test, y_pred))
