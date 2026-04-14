@@ -20,3 +20,15 @@ df['Sex'] = df['Sex'].map({'male': 0, 'female': 1})
 
 print("\nAfter Preprocessing:")
 print(df.head())
+print("\nEDA Analysis:")
+
+# Summary statistics
+print(df.describe())
+
+# Survival rate by gender
+print("\nSurvival rate by Sex:")
+print(df.groupby('Sex')['Survived'].mean())
+
+# Survival rate by class
+print("\nSurvival rate by Pclass:")
+print(df.groupby('Pclass')['Survived'].mean())
