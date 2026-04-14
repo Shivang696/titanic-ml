@@ -55,3 +55,24 @@ df['IsAlone'] = df['FamilySize'].apply(lambda x: 1 if x == 1 else 0)
 df['Fare_per_person'] = df['Fare'] / df['FamilySize']
 
 print(df.head())
+# Model Training (Improved)
+print("\nModel Training (Improved):")
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+
+# Features & target
+X = df.drop('Survived', axis=1)
+y = df['Survived']
+
+# Better split (fixed random state for consistency)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Model with better params
+model = LogisticRegression(max_iter=200)
+
+model.fit(X_train, y_train)
+
+print("Model trained successfully (improved)")
