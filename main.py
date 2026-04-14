@@ -12,3 +12,11 @@ df = pd.DataFrame(data)
 
 print(df.head())
 df.info()
+# Handle missing values (just in case)
+df.fillna(df.mean(numeric_only=True), inplace=True)
+
+# Encode categorical data
+df['Sex'] = df['Sex'].map({'male': 0, 'female': 1})
+
+print("\nAfter Preprocessing:")
+print(df.head())
