@@ -12,3 +12,14 @@ df = pd.DataFrame(data)
 
 print(df.head())
 df.info()
+# Data Preprocessing
+print("\nData Preprocessing (Improved):")
+
+# Handle missing values (even if none exist)
+df['Age'].fillna(df['Age'].mean(), inplace=True)
+df['Fare'].fillna(df['Fare'].median(), inplace=True)
+
+# Encode categorical
+df['Sex'] = df['Sex'].map({'male': 0, 'female': 1})
+
+print(df.head())
