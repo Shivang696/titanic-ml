@@ -40,3 +40,18 @@ print(df.groupby('Sex')['Survived'].mean())
 # Survival rate by Pclass
 print("\nSurvival rate by Pclass:")
 print(df.groupby('Pclass')['Survived'].mean())
+# Feature Engineering (Improved)
+print("\nFeature Engineering (Improved):")
+
+# Create FamilySize properly (simulate siblings/spouse + parents/children)
+df['SibSp'] = [1, 0, 1, 2, 0]
+df['Parch'] = [0, 1, 0, 1, 0]
+df['FamilySize'] = df['SibSp'] + df['Parch'] + 1
+
+# Create IsAlone feature
+df['IsAlone'] = df['FamilySize'].apply(lambda x: 1 if x == 1 else 0)
+
+# Fare per person
+df['Fare_per_person'] = df['Fare'] / df['FamilySize']
+
+print(df.head())
